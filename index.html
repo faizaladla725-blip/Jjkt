@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Four48 Time - Portal JKT48</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'jkt-red': '#E60012',
+                        'jkt-dark-red': '#B3000E',
+                        'jkt-light-red': '#FF1A1A',
+                        'jkt-white': '#FFFFFF',
+                        'jkt-gray': '#F5F5F5',
+                        'jkt-black': '#1A1A1A',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'bounce-slow': 'bounce 2s infinite',
+                    },
+                    keyframes: {
+                        slideIn: {
+                            '0%': { transform: 'translateX(100%)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #F8F9FA;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(230, 0, 18, 0.1);
+        }
+        
+        .nav-item {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #E60012;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-item:hover::after,
+        .nav-item.active::after {
+            width: 100%;
+        }
+        
+        .nav-item.active {
+            color: #E60012;
+            font-weight: 600;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -5px rgba(230, 0, 18, 0.15), 0 10px 20px -5px rgba(230, 0, 18, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #E60012 0%, #B3000E 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(230, 0, 18, 0.3);
+        }
+        
+        .live-indicator {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .notification-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #E60012 0%, #B3000E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-item {
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-item:hover,
+        .sidebar-item.active {
+            background: rgba(230, 0, 18, 0.2);
+            border-left: 4px solid #E60012;
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #E60012;
+            box-shadow: 0 0 0 3px rgba(230, 0, 18, 0.1);
+        }
+        
+        .table-row:hover {
+            background-color: rgba(230, 0, 18, 0.05);
+        }
+
+        .news-content {
+            line-height: 1.8;
+            color: #374151;
+        }
+        
+        .news-content p {
+            margin-bottom: 1rem;
+        }
+
+        .link-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .link-card:hover {
+            border-color: #E60012;
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-md z-40 border-b-2 border-jkt-red">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="showSection('news')">
+                    <div class="w-10 h-10 bg-gradient-to-br from-jkt-red to-jkt-dark-red rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                        48
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold text-jkt-red tracking-tight">Four48 Time</span>
+                        <p class="text-xs text-gray-500 -mt-1">Portal JKT48</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-1">
+                    <button onclick="showSection('news')" class="nav-item active px-4 py-2 text-gray-700 hover:text-jkt-red font-medium rounded-lg" data-section="news">
+                        <i class="fas fa-newspaper mr-2"></i>News
+                    </button>
+                    <button onclick="showSection('schedule')" class="nav-item px-4 py-2 text-gray-700 hover:text-jkt-red font-medium rounded-lg" data-section="schedule">
+                        <i class="fas fa-calendar-alt mr-2"></i>Jadwal
+                    </button>
+                    <button onclick="showSection('replay')" class="nav-item px-4 py-2 text-gray-700 hover:text-jkt-red font-medium rounded-lg" data-section="replay">
+                        <i class="fas fa-play-circle mr-2"></i>Replay
+                    </button>
+                    <button onclick="showSection('members')" class="nav-item px-4 py-2 text-gray-700 hover:text-jkt-red font-medium rounded-lg" data-section="members">
+                        <i class="fas fa-users mr-2"></i>Member
+                    </button>
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="toggleNotifications()" class="relative p-2 text-gray-600 hover:text-jkt-red transition rounded-full hover:bg-red-50">
+                        <i class="fas fa-bell text-lg"></i>
+                        <span id="notifBadge" class="notification-badge absolute top-0 right-0 bg-jkt-red text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-white">3</span>
+                    </button>
+                    
+                    <!-- User Menu (Hidden by default) -->
+                    <div id="userMenu" class="hidden items-center space-x-2">
+                        <button onclick="showSection('admin')" class="bg-gray-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-gray-900 transition flex items-center">
+                            <i class="fas fa-cog mr-2"></i>Admin
+                        </button>
+                        <button onclick="logout()" class="text-gray-600 hover:text-jkt-red px-3 py-2 rounded-lg font-medium transition">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Login Button -->
+                    <button id="loginBtn" onclick="toggleLoginModal()" class="btn-primary text-white px-6 py-2 rounded-full font-semibold shadow-lg flex items-center">
+                        <i class="fas fa-user mr-2"></i>Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification Panel -->
+    <div id="notificationPanel" class="fixed top-16 right-4 w-80 bg-white rounded-2xl shadow-2xl border border-gray-200 transform translate-x-[120%] transition-transform duration-300 z-50 max-h-[80vh] overflow-hidden">
+        <div class="p-4 border-b border-gray-200 bg-gradient-to-r from-jkt-red to-jkt-dark-red text-white">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-lg"><i class="fas fa-bell mr-2"></i>Notifikasi</h3>
+                <button onclick="markAllRead()" class="text-xs bg-white bg-opacity-20 px-2 py-1 rounded hover:bg-opacity-30 transition">Tandai baca</button>
+            </div>
+        </div>
+        <div class="overflow-y-auto max-h-96" id="notificationList"></div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="pt-20 pb-10 px-4 max-w-7xl mx-auto min-h-screen">
+
+        <!-- NEWS SECTION -->
+        <section id="news" class="section-content animate-fade-in">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h1 class="text-4xl font-bold text-gray-800">Berita <span class="gradient-text">JKT48</span></h1>
+                    <p class="text-gray-600 mt-2">Update terbaru seputar JKT48 dan member</p>
+                </div>
+                <button onclick="refreshNews()" class="text-jkt-red hover:bg-red-50 px-4 py-2 rounded-lg transition">
+                    <i class="fas fa-sync-alt mr-2"></i>Refresh
+                </button>
+            </div>
+
+            <!-- Featured News -->
+            <div id="featuredNews" class="mb-8"></div>
+
+            <!-- News Grid -->
+            <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- NEWS DETAIL SECTION (New) -->
+        <section id="newsDetail" class="section-content hidden animate-fade-in">
+            <button onclick="backToNews()" class="mb-6 flex items-center text-gray-600 hover:text-jkt-red transition">
+                <i class="fas fa-arrow-left mr-2"></i>Kembali ke Berita
+            </button>
+            
+            <article class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
+                <div id="newsDetailHeader" class="h-64 md:h-96 bg-gradient-to-br from-jkt-red to-pink-600 flex items-center justify-center relative">
+                    <div class="absolute inset-0 opacity-20 pattern-grid"></div>
+                    <div class="text-center text-white z-10 p-8 max-w-4xl">
+                        <span id="newsDetailCategory" class="bg-white text-jkt-red px-4 py-1 rounded-full text-sm font-bold mb-4 inline-block shadow-lg">CATEGORY</span>
+                        <h1 id="newsDetailTitle" class="text-3xl md:text-5xl font-bold mb-4 leading-tight">Judul Berita</h1>
+                        <p class="text-lg opacity-90"><i class="far fa-calendar-alt mr-2"></i><span id="newsDetailDate">Tanggal</span></p>
+                    </div>
+                </div>
+                
+                <div class="p-8 md:p-12">
+                    <div id="newsDetailContent" class="news-content text-lg leading-relaxed mb-8">
+                        <!-- Content injected here -->
+                    </div>
+                    
+                    <!-- External Link -->
+                    <div class="bg-red-50 border-l-4 border-jkt-red p-6 rounded-r-xl mb-8">
+                        <h3 class="font-bold text-gray-800 mb-2"><i class="fas fa-external-link-alt mr-2 text-jkt-red"></i>Sumber Resmi</h3>
+                        <p class="text-gray-600 text-sm mb-3">Baca berita lengkap di website resmi JKT48:</p>
+                        <a id="newsDetailLink" href="#" target="_blank" class="inline-flex items-center bg-jkt-red text-white px-6 py-3 rounded-lg font-semibold hover:bg-jkt-dark-red transition shadow-md">
+                            Buka jkt48.com <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+
+                    <!-- Share Buttons -->
+                    <div class="flex items-center justify-between pt-8 border-t border-gray-200">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-gray-600 font-medium">Bagikan:</span>
+                            <button onclick="shareNews('twitter')" class="w-10 h-10 bg-blue-400 text-white rounded-full flex items-center justify-center hover:bg-blue-500 transition">
+                                <i class="fab fa-twitter"></i>
+                            </button>
+                            <button onclick="shareNews('facebook')" class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </button>
+                            <button onclick="shareNews('whatsapp')" class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </div>
+                        <button onclick="showToast('Disalin!', 'Link berita telah disalin ke clipboard')" class="text-gray-500 hover:text-jkt-red transition">
+                            <i class="fas fa-link mr-2"></i>Salin Link
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- SCHEDULE SECTION -->
+        <section id="schedule" class="section-content hidden animate-fade-in">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                <div>
+                    <h1 class="text-4xl font-bold text-gray-800">Jadwal <span class="gradient-text">Theater</span></h1>
+                    <p class="text-gray-600 mt-2">Jadwal show dan event JKT48</p>
+                </div>
+                <div class="flex space-x-2 bg-white p-1 rounded-xl shadow-sm border border-gray-200">
+                    <button onclick="filterSchedule('all')" class="schedule-filter active px-4 py-2 rounded-lg font-semibold text-sm transition bg-jkt-red text-white" data-filter="all">Semua</button>
+                    <button onclick="filterSchedule('upcoming')" class="schedule-filter px-4 py-2 rounded-lg font-semibold text-sm transition text-gray-600 hover:bg-gray-100" data-filter="upcoming">Mendatang</button>
+                    <button onclick="filterSchedule('live')" class="schedule-filter px-4 py-2 rounded-lg font-semibold text-sm transition text-gray-600 hover:bg-gray-100" data-filter="live">Live Now</button>
+                </div>
+            </div>
+
+            <div id="scheduleList" class="space-y-4"></div>
+        </section>
+
+        <!-- REPLAY SECTION -->
+        <section id="replay" class="section-content hidden animate-fade-in">
+            <div class="mb-8">
+                <h1 class="text-4xl font-bold text-gray-800">Replay <span class="gradient-text">Show</span></h1>
+                <p class="text-gray-600 mt-2">Tonton ulang show theater dan live member</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex space-x-1 mb-6 bg-white p-1 rounded-xl shadow-sm border border-gray-200 w-fit">
+                <button onclick="switchReplayTab('theater')" id="tab-theater" class="px-6 py-2 rounded-lg font-semibold transition bg-jkt-red text-white shadow-md">
+                    <i class="fas fa-theater-masks mr-2"></i>Theater Show
+                </button>
+                <button onclick="switchReplayTab('live')" id="tab-live" class="px-6 py-2 rounded-lg font-semibold transition text-gray-600 hover:bg-gray-100">
+                    <i class="fas fa-video mr-2"></i>Live Member
+                </button>
+            </div>
+
+            <!-- Theater Replays -->
+            <div id="replay-theater" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Live Member Replays -->
+            <div id="replay-live" class="hidden grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+        </section>
+
+        <!-- REPLAY DETAIL MODAL (New) -->
+        <div id="replayModal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden transform scale-95 opacity-0 transition-all duration-300" id="replayModalContent">
+                <div class="bg-gray-900 text-white p-4 flex justify-between items-center">
+                    <h3 class="font-bold text-lg" id="replayModalTitle">Replay Title</h3>
+                    <button onclick="closeReplayModal()" class="text-gray-400 hover:text-white transition">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Video Player Placeholder -->
+                <div class="aspect-video bg-black flex items-center justify-center relative">
+                    <div class="text-center text-white">
+                        <i class="fas fa-play-circle text-6xl mb-4 opacity-50"></i>
+                        <p>Video Player</p>
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <div class="bg-gray-800 rounded-lg p-3 flex items-center space-x-4">
+                            <button class="text-white hover:text-jkt-red"><i class="fas fa-play"></i></button>
+                            <div class="flex-1 h-1 bg-gray-600 rounded-full">
+                                <div class="w-1/3 h-full bg-jkt-red rounded-full"></div>
+                            </div>
+                            <span class="text-white text-sm">12:45 / 2:15:30</span>
+                            <button class="text-white hover:text-jkt-red"><i class="fas fa-volume-up"></i></button>
+                            <button class="text-white hover:text-jkt-red"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-white">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-2" id="replayModalShow">Show Name</h2>
+                            <p class="text-gray-600" id="replayModalInfo">Team • Date • Views</p>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a id="replayExternalLink" href="#" target="_blank" class="bg-jkt-red text-white px-6 py-2 rounded-lg font-semibold hover:bg-jkt-dark-red transition flex items-center shadow-md">
+                                <i class="fas fa-external-link-alt mr-2"></i>Buka Link
+                            </a>
+                            <button onclick="showToast('Download', 'Memulai download...')" class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-200 transition flex items-center">
+                                <i class="fas fa-download mr-2"></i>Download
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Link Info -->
+                    <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                        <h4 class="font-semibold text-gray-800 mb-2"><i class="fas fa-link mr-2 text-jkt-red"></i>Link Replay</h4>
+                        <div class="flex space-x-2">
+                            <input type="text" id="replayLinkDisplay" readonly class="flex-1 bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm text-gray-600" value="https://jkt48.com/...">
+                            <button onclick="copyReplayLink()" class="bg-jkt-red text-white px-4 py-2 rounded-lg hover:bg-jkt-dark-red transition">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEMBERS SECTION -->
+        <section id="members" class="section-content hidden animate-fade-in">
+            <div class="mb-8">
+                <h1 class="text-4xl font-bold text-gray-800">Daftar <span class="gradient-text">Member</span></h1>
+                <p class="text-gray-600 mt-2">Kenali lebih dekat dengan member JKT48</p>
+            </div>
+
+            <!-- Filter -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <button onclick="filterMembers('all')" class="member-filter active bg-jkt-red text-white px-5 py-2 rounded-full text-sm font-semibold transition shadow-md" data-filter="all">Semua</button>
+                <button onclick="filterMembers('team-j')" class="member-filter bg-white text-gray-700 border border-gray-300 px-5 py-2 rounded-full text-sm font-semibold hover:border-jkt-red hover:text-jkt-red transition" data-filter="team-j">Team J</button>
+                <button onclick="filterMembers('team-kiii')" class="member-filter bg-white text-gray-700 border border-gray-300 px-5 py-2 rounded-full text-sm font-semibold hover:border-jkt-red hover:text-jkt-red transition" data-filter="team-kiii">Team KIII</button>
+                <button onclick="filterMembers('team-t')" class="member-filter bg-white text-gray-700 border border-gray-300 px-5 py-2 rounded-full text-sm font-semibold hover:border-jkt-red hover:text-jkt-red transition" data-filter="team-t">Team T</button>
+                <button onclick="filterMembers('trainee')" class="member-filter bg-white text-gray-700 border border-gray-300 px-5 py-2 rounded-full text-sm font-semibold hover:border-jkt-red hover:text-jkt-red transition" data-filter="trainee">Trainee</button>
+            </div>
+
+            <!-- Members Grid -->
+            <div id="membersGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+        </section>
+
+        <!-- ADMIN SECTION (Protected) -->
+        <section id="admin" class="section-content hidden animate-fade-in">
+            <div class="flex flex-col lg:flex-row gap-6 h-[calc(100vh-140px)]">
+                
+                <!-- Sidebar -->
+                <div class="lg:w-64 bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+                    <div class="p-6 bg-gradient-to-br from-gray-800 to-gray-900 text-white">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-jkt-red rounded-full flex items-center justify-center text-xl font-bold">
+                                A
+                            </div>
+                            <div>
+                                <h3 class="font-bold">Admin Panel</h3>
+                                <p class="text-xs text-gray-400">Super Admin</p>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="p-4 space-y-1">
+                        <button onclick="showAdminTab('dashboard')" class="sidebar-item active w-full text-left px-4 py-3 rounded-lg font-medium text-gray-700 flex items-center" data-tab="dashboard">
+                            <i class="fas fa-chart-line w-6 text-jkt-red"></i>Dashboard
+                        </button>
+                        <button onclick="showAdminTab('news')" class="sidebar-item w-full text-left px-4 py-3 rounded-lg font-medium text-gray-700 flex items-center" data-tab="news">
+                            <i class="fas fa-newspaper w-6 text-blue-500"></i>Kelola Berita
+                        </button>
+                        <button onclick="showAdminTab('schedule')" class="sidebar-item w-full text-left px-4 py-3 rounded-lg font-medium text-gray-700 flex items-center" data-tab="schedule">
+                            <i class="fas fa-calendar w-6 text-green-500"></i>Kelola Jadwal
+                        </button>
+                        <button onclick="showAdminTab('members')" class="sidebar-item w-full text-left px-4 py-3 rounded-lg font-medium text-gray-700 flex items-center" data-tab="members">
+                            <i class="fas fa-users w-6 text-purple-500"></i>Kelola Member
+                        </button>
+                        <button onclick="showAdminTab('replay')" class="sidebar-item w-full text-left px-4 py-3 rounded-lg font-medium text-gray-700 flex items-center" data-tab="replay">
+                            <i class="fas fa-video w-6 text-orange-500"></i>Kelola Replay
+                        </button>
+                        <hr class="my-4 border-gray-200">
+                        <button onclick="logout()" class="w-full text-left px-4 py-3 rounded-lg font-medium text-red-600 hover:bg-red-50 flex items-center transition">
+                            <i class="fas fa-sign-out-alt w-6"></i>Logout
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Content Area -->
+                <div class="flex-1 bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden flex flex-col">
+                    
+                    <!-- Dashboard Tab -->
+                    <div id="admin-dashboard" class="admin-tab p-6 overflow-y-auto flex-1">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">Dashboard Overview</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                            <div class="stat-card bg-gradient-to-br from-jkt-red to-jkt-dark-red text-white p-6 rounded-2xl">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-red-100 text-sm">Total Berita</p>
+                                        <h3 class="text-3xl font-bold mt-1" id="statNews">12</h3>
+                                    </div>
+                                    <div class="bg-white bg-opacity-20 p-3 rounded-lg">
+                                        <i class="fas fa-newspaper text-2xl"></i>
+                                    </div>
+                                </div>
+                                <p class="text-xs mt-4 text-red-100"><i class="fas fa-arrow-up mr-1"></i>+3 minggu ini</p>
+                            </div>
+                            
+                            <div class="stat-card bg-gradient-to-br from-blue-500 to-blue-700 text-white p-6 rounded-2xl">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-blue-100 text-sm">Jadwal Aktif</p>
+                                        <h3 class="text-3xl font-bold mt-1" id="statSchedule">8</h3>
+                                    </div>
+                                    <div class="bg-white bg-opacity-20 p-3 rounded-lg">
+                                        <i class="fas fa-calendar text-2xl"></i>
+                                    </div>
+                                </div>
+                                <p class="text-xs mt-4 text-blue-100"><i class="fas fa-circle mr-1"></i>2 hari ini</p>
+                            </div>
+                            
+                            <div class="stat-card bg-gradient-to-br from-purple-500 to-purple-700 text-white p-6 rounded-2xl">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-purple-100 text-sm">Total Member</p>
+                                        <h3 class="text-3xl font-bold mt-1" id="statMembers">43</h3>
+                                    </div>
+                                    <div class="bg-white bg-opacity-20 p-3 rounded-lg">
+                                        <i class="fas fa-users text-2xl"></i>
+                                    </div>
+                                </div>
+                                <p class="text-xs mt-4 text-purple-100"><i class="fas fa-user-plus mr-1"></i>+5 trainee</p>
+                            </div>
+                            
+                            <div class="stat-card bg-gradient-to-br from-green-500 to-green-700 text-white p-6 rounded-2xl">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-green-100 text-sm">Replay Tersedia</p>
+                                        <h3 class="text-3xl font-bold mt-1" id="statReplay">24</h3>
+                                    </div>
+                                    <div class="bg-white bg-opacity-20 p-3 rounded-lg">
+                                        <i class="fas fa-play-circle text-2xl"></i>
+                                    </div>
+                                </div>
+                                <p class="text-xs mt-4 text-green-100"><i class="fas fa-eye mr-1"></i>1.2K views</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                                <h3 class="font-bold text-gray-800 mb-4">Aktivitas Terbaru</h3>
+                                <div class="space-y-3" id="activityLog">
+                                    <div class="flex items-center space-x-3 text-sm">
+                                        <div class="w-2 h-2 bg-jkt-red rounded-full"></div>
+                                        <span class="text-gray-600">Admin menambahkan berita baru</span>
+                                        <span class="text-xs text-gray-400 ml-auto">2 menit lalu</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3 text-sm">
+                                        <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                        <span class="text-gray-600">Update jadwal theater</span>
+                                        <span class="text-xs text-gray-400 ml-auto">1 jam lalu</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3 text-sm">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        <span class="text-gray-600">Upload replay show</span>
+                                        <span class="text-xs text-gray-400 ml-auto">3 jam lalu</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                                <h3 class="font-bold text-gray-800 mb-4">Quick Actions</h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button onclick="showAdminTab('news'); openAddModal('news')" class="bg-white p-4 rounded-xl border border-gray-200 hover:border-jkt-red hover:text-jkt-red transition text-left">
+                                        <i class="fas fa-plus-circle text-2xl mb-2"></i>
+                                        <p class="font-semibold text-sm">Tambah Berita</p>
+                                    </button>
+                                    <button onclick="showAdminTab('schedule'); openAddModal('schedule')" class="bg-white p-4 rounded-xl border border-gray-200 hover:border-jkt-red hover:text-jkt-red transition text-left">
+                                        <i class="fas fa-calendar-plus text-2xl mb-2"></i>
+                                        <p class="font-semibold text-sm">Tambah Jadwal</p>
+                                    </button>
+                                    <button onclick="showAdminTab('members'); openAddModal('member')" class="bg-white p-4 rounded-xl border border-gray-200 hover:border-jkt-red hover:text-jkt-red transition text-left">
+                                        <i class="fas fa-user-plus text-2xl mb-2"></i>
+                                        <p class="font-semibold text-sm">Tambah Member</p>
+                                    </button>
+                                    <button onclick="showAdminTab('replay'); openAddModal('replay')" class="bg-white p-4 rounded-xl border border-gray-200 hover:border-jkt-red hover:text-jkt-red transition text-left">
+                                        <i class="fas fa-cloud-upload-alt text-2xl mb-2"></i>
+                                        <p class="font-semibold text-sm">Upload Replay</p>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manage News Tab -->
+                    <div id="admin-news" class="admin-tab hidden flex flex-col h-full">
+                        <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                            <h2 class="text-2xl font-bold text-gray-800">Kelola Berita</h2>
+                            <button onclick="openAddModal('news')" class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex items-center">
+                                <i class="fas fa-plus mr-2"></i>Tambah Berita
+                            </button>
+                        </div>
+                        <div class="flex-1 overflow-y-auto p-6">
+                            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                                <table class="w-full text-left">
+                                    <thead class="bg-gray-50 border-b border-gray-200">
+                                        <tr>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Judul</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Kategori</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Link</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Tanggal</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminNewsTable" class="divide-y divide-gray-200"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manage Schedule Tab -->
+                    <div id="admin-schedule" class="admin-tab hidden flex flex-col h-full">
+                        <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                            <h2 class="text-2xl font-bold text-gray-800">Kelola Jadwal</h2>
+                            <button onclick="openAddModal('schedule')" class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex items-center">
+                                <i class="fas fa-plus mr-2"></i>Tambah Jadwal
+                            </button>
+                        </div>
+                        <div class="flex-1 overflow-y-auto p-6">
+                            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                                <table class="w-full text-left">
+                                    <thead class="bg-gray-50 border-b border-gray-200">
+                                        <tr>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Show</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Tanggal</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Team</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Status</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminScheduleTable" class="divide-y divide-gray-200"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manage Members Tab -->
+                    <div id="admin-members" class="admin-tab hidden flex flex-col h-full">
+                        <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                            <h2 class="text-2xl font-bold text-gray-800">Kelola Member</h2>
+                            <button onclick="openAddModal('member')" class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex items-center">
+                                <i class="fas fa-plus mr-2"></i>Tambah Member
+                            </button>
+                        </div>
+                        <div class="flex-1 overflow-y-auto p-6">
+                            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                                <table class="w-full text-left">
+                                    <thead class="bg-gray-50 border-b border-gray-200">
+                                        <tr>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Nama</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Team</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Generasi</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Status</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminMembersTable" class="divide-y divide-gray-200"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manage Replay Tab -->
+                    <div id="admin-replay" class="admin-tab hidden flex flex-col h-full">
+                        <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                            <h2 class="text-2xl font-bold text-gray-800">Kelola Replay</h2>
+                            <button onclick="openAddModal('replay')" class="btn-primary text-white px-4 py-2 rounded-lg font-semibold flex items-center">
+                                <i class="fas fa-plus mr-2"></i>Tambah Replay
+                            </button>
+                        </div>
+                        <div class="flex-1 overflow-y-auto p-6">
+                            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                                <table class="w-full text-left">
+                                    <thead class="bg-gray-50 border-b border-gray-200">
+                                        <tr>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Judul</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Tipe</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Link</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Views</th>
+                                            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminReplayTable" class="divide-y divide-gray-200"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden transform scale-95 opacity-0 transition-all duration-300" id="loginModalContent">
+            <div class="bg-gradient-to-r from-jkt-red to-jkt-dark-red p-8 text-center relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 text-jkt-red font-bold text-3xl shadow-lg transform rotate-3">48</div>
+                <h2 class="text-3xl font-bold text-white">Four48 Time</h2>
+                <p class="text-red-100 mt-1">Login untuk melanjutkan</p>
+                <button onclick="toggleLoginModal()" class="absolute top-4 right-4 text-white hover:text-gray-200 transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-8">
+                <div class="flex space-x-2 mb-6 bg-gray-100 p-1 rounded-xl">
+                    <button onclick="switchLoginType('user')" id="loginTypeUser" class="flex-1 py-2 rounded-lg font-semibold text-sm transition bg-white text-jkt-red shadow-sm">User</button>
+                    <button onclick="switchLoginType('admin')" id="loginTypeAdmin" class="flex-1 py-2 rounded-lg font-semibold text-sm transition text-gray-600 hover:text-gray-800">Admin</button>
+                </div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Username</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-4 top-3.5 text-gray-400"></i>
+                            <input type="text" id="loginUsername" class="form-input w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none" placeholder="Masukkan username" required>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-4 top-3.5 text-gray-400"></i>
+                            <input type="password" id="loginPassword" class="form-input w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none" placeholder="Masukkan password" required>
+                            <button type="button" onclick="togglePassword()" class="absolute right-4 top-3.5 text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-eye" id="eyeIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mb-6">
+                        <label class="flex items-center text-sm text-gray-600">
+                            <input type="checkbox" class="mr-2 rounded text-jkt-red focus:ring-jkt-red"> Ingat saya
+                        </label>
+                        <a href="#" class="text-sm text-jkt-red hover:underline">Lupa password?</a>
+                    </div>
+                    <button type="submit" class="w-full btn-primary text-white py-3 rounded-xl font-bold text-lg shadow-lg flex items-center justify-center">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">Belum punya akun? <a href="#" class="text-jkt-red font-semibold hover:underline">Daftar sekarang</a></p>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <p class="text-xs text-gray-500 text-center mb-2">Demo Login:</p>
+                    <div class="flex space-x-2 text-xs">
+                        <button onclick="fillLogin('admin', 'admin123')" class="flex-1 bg-gray-100 hover:bg-gray-200 py-2 rounded-lg text-gray-700 transition">Admin: admin/admin123</button>
+                        <button onclick="fillLogin('user', 'user123')" class="flex-1 bg-gray-100 hover:bg-gray-200 py-2 rounded-lg text-gray-700 transition">User: user/user123</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD/EDIT MODAL -->
+    <div id="addModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden transform scale-95 opacity-0 transition-all duration-300" id="addModalContent">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50">
+                <h3 class="text-xl font-bold text-gray-800" id="addModalTitle">Tambah Data</h3>
+                <button onclick="closeAddModal()" class="text-gray-400 hover:text-gray-600 transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto max-h-[60vh]" id="addModalBody"></div>
+            <div class="p-6 border-t border-gray-200 bg-gray-50 flex justify-end space-x-3">
+                <button onclick="closeAddModal()" class="px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-semibold hover:bg-gray-100 transition">Batal</button>
+                <button onclick="saveData()" class="btn-primary text-white px-6 py-2 rounded-lg font-semibold shadow-md">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-white border-l-4 border-jkt-red shadow-2xl rounded-xl p-4 transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center space-x-3 max-w-sm">
+        <div id="toastIcon" class="bg-jkt-red text-white rounded-full p-2 w-10 h-10 flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="flex-1">
+            <h4 class="font-bold text-gray-800 text-sm" id="toastTitle">Berhasil!</h4>
+            <p class="text-xs text-gray-600 mt-0.5" id="toastMessage">Operasi berhasil dilakukan.</p>
+        </div>
+        <button onclick="hideToast()" class="text-gray-400 hover:text-gray-600">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        // ==================== DATA STORE ====================
+        const store = {
+            news: [
+                {
+                    id: 1,
+                    title: "JKT48 12th Anniversary Concert",
+                    excerpt: "Saksikan konser spesial perayaan 12 tahun JKT48 dengan berbagai penampilan menarik dari semua member!",
+                    content: `<p>JKT48 akan menggelar konser spesial untuk merayakan ulang tahun yang ke-12. Konser ini akan menampilkan berbagai lagu hits dari era awal hingga sekarang.</p>
+                    <p>Dalam konser ini, para member akan membawakan setlist spesial yang dipilih oleh fans melalui voting. Tidak hanya itu, akan ada juga pengumuman penting mengenai proyek-proyek terbaru JKT48.</p>
+                    <p>Konser akan dilaksanakan di Tennis Indoor Senayan pada tanggal 15 Maret 2025. Tiket sudah mulai dijual mulai hari ini.</p>`,
+                    category: "Event",
+                    date: "2025-02-15",
+                    image: "gradient",
+                    featured: true,
+                    status: "published",
+                    link: "https://jkt48.com/news/anniversary-concert-2025"
+                },
+                {
+                    id: 2,
+                    title: "Theater Show Ramadhan Special",
+                    excerpt: "Jadwal spesial selama bulan Ramadhan dengan tema kebersamaan dan berbagi.",
+                    content: `<p>Selama bulan Ramadhan tahun ini, JKT48 Theater akan mengadakan show spesial dengan tema "Kebersamaan".</p>
+                    <p>Show ini akan menggabungkan element tradisional dengan konsep modern JKT48. Para member akan membawakan lagu-lagu dengan aransemen khusus untuk bulan suci ini.</p>
+                    <p>Jadwal show akan dimulai pukul 16:00 WIB untuk memudahkan fans yang berpuasa.</p>`,
+                    category: "Event",
+                    date: "2025-02-14",
+                    image: "pink",
+                    featured: false,
+                    status: "published",
+                    link: "https://jkt48.com/news/ramadhan-special-2025"
+                },
+                {
+                    id: 3,
+                    title: "Penjualan Tiket 2-shot Festival",
+                    excerpt: "Tiket 2-shot dengan member favoritmu sudah tersedia sekarang. Jangan sampai kehabisan!",
+                    content: `<p>2-shot Festival kembali hadir! Kesempatan emas untuk berfoto berdua dengan member favoritmu.</p>
+                    <p>Tiket tersedia dalam berbagai paket:
+                    <br>- Regular: 1 sesi 2-shot
+                    <br>- Premium: 3 sesi 2-shot + merchandise eksklusif
+                    <br>- VIP: 5 sesi 2-shot + merchandise + priority lane</p>
+                    <p>Penjualan dimulai hari ini pukul 12:00 WIB melalui website resmi JKT48.</p>`,
+                    category: "Tiket",
+                    date: "2025-02-13",
+                    image: "purple",
+                    featured: false,
+                    status: "published",
+                    link: "https://jkt48.com/news/2shot-festival-tickets"
+                },
+                {
+                    id: 4,
+                    title: "Single Baru: Sayonara Crawl",
+                    excerpt: "JKT48 akan merilis single ke-24 dengan konsep summer yang segar dan ceria.",
+                    content: `<p>Setelah sukses dengan single sebelumnya, JKT48 kembali merilis single baru berjudul "Sayonara Crawl".</p>
+                    <p>Single ini mengusung konsep summer yang ceria dengan nuansa pantai. MV sudah selesai syuting di Bali dengan pemandangan sunset yang indah.</p>
+                    <p>Senbatsu untuk single ini terdiri dari 16 member dengan Zee sebagai center. Pre-order sudah dibuka hari ini.</p>`,
+                    category: "Single",
+                    date: "2025-02-12",
+                    image: "red",
+                    featured: false,
+                    status: "published",
+                    link: "https://jkt48.com/news/sayonara-crawl-release"
+                }
+            ],
+            schedules: [
+                {
+                    id: 1,
+                    show: "Pajama Drive",
+                    date: "2025-02-15",
+                    time: "19:00",
+                    team: "Team J",
+                    type: "Regular Show",
+                    status: "upcoming",
+                    live: false
+                },
+                {
+                    id: 2,
+                    show: "Aturan Anti Cinta",
+                    date: "2025-02-16",
+                    time: "14:00",
+                    team: "Team KIII",
+                    type: "2 Show",
+                    status: "upcoming",
+                    live: false
+                },
+                {
+                    id: 3,
+                    show: "Fajar Sang Idola",
+                    date: "2025-02-17",
+                    time: "12:00",
+                    team: "Team T",
+                    type: "Matinee",
+                    status: "upcoming",
+                    live: false
+                },
+                {
+                    id: 4,
+                    show: "Seifuku no Me",
+                    date: "2025-02-18",
+                    time: "19:00",
+                    team: "Team J",
+                    type: "Live Streaming",
+                    status: "live",
+                    live: true
+                }
+            ],
+            members: [
+                { id: 1, name: "Zee", fullname: "Azizi Asadel", team: "team-j", gen: "8", status: "active" },
+                { id: 2, name: "Cindy", fullname: "Cindy Hapsari", team: "team-j", gen: "7", status: "active" },
+                { id: 3, name: "Shani", fullname: "Shani Indira Natio", team: "team-kiii", gen: "3", status: "active" },
+                { id: 4, name: "Gracia", fullname: "Gracia JKT48", team: "team-kiii", gen: "8", status: "active" },
+                { id: 5, name: "Adel", fullname: "Adel JKT48", team: "team-t", gen: "8", status: "active" },
+                { id: 6, name: "Feni", fullname: "Feni Fitriyanti", team: "team-t", gen: "3", status: "active" },
+                { id: 7, name: "Ashel", fullname: "Ashel JKT48", team: "trainee", gen: "9", status: "trainee" }
+            ],
+            replays: [
+                { 
+                    id: 1, 
+                    title: "Pajama Drive - 14 Feb 2025", 
+                    type: "theater", 
+                    team: "Team J", 
+                    date: "2025-02-14", 
+                    duration: "2:15:30", 
+                    views: 12500,
+                    link: "https://jkt48.com/theater/replay/pajama-drive-14022025"
+                },
+                { 
+                    id: 2, 
+                    title: "Aturan Anti Cinta - 13 Feb 2025", 
+                    type: "theater", 
+                    team: "Team KIII", 
+                    date: "2025-02-13", 
+                    duration: "2:30:15", 
+                    views: 8200,
+                    link: "https://jkt48.com/theater/replay/aturan-anti-cinta-13022025"
+                },
+                { 
+                    id: 3, 
+                    title: "Fajar Sang Idola - 12 Feb 2025", 
+                    type: "theater", 
+                    team: "Team T", 
+                    date: "2025-02-12", 
+                    duration: "1:45:20", 
+                    views: 15100,
+                    link: "https://jkt48.com/theater/replay/fajar-sang-idola-12022025"
+                },
+                { 
+                    id: 4, 
+                    title: "Zee Live Streaming", 
+                    type: "live", 
+                    member: "Zee", 
+                    date: "2025-02-15", 
+                    duration: "1:20:00", 
+                    views: 45000, 
+                    isLive: true,
+                    link: "https://jkt48.com/live/zee-15022025"
+                },
+                { 
+                    id: 5, 
+                    title: "Shani Live Streaming", 
+                    type: "live", 
+                    member: "Shani", 
+                    date: "2025-02-14", 
+                    duration: "0:45:30", 
+                    views: 32100, 
+                    isLive: false,
+                    link: "https://jkt48.com/live/shani-14022025"
+                }
+            ],
+            notifications: [
+                { id: 1, type: "event", title: "Show Theater Baru!", message: "Pajama Drive akan dimulai dalam 2 jam", time: "Baru saja", read: false },
+                { id: 2, type: "replay", title: "Replay Tersedia", message: "Live streaming Zee sudah tersedia", time: "1 jam yang lalu", read: false },
+                { id: 3, type: "birthday", title: "Birthday Member", message: "Selamat ulang tahun Shani!", time: "3 jam yang lalu", read: false }
+            ]
+        };
+
+        // ==================== STATE ====================
+        let currentUser = null;
+        let isAdmin = false;
+        let currentEditId = null;
+        let currentEditType = null;
+        let currentNewsId = null;
+        let currentReplayId = null;
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNews();
+            renderSchedule();
+            renderReplay();
+            renderMembers();
+            renderNotifications();
+            updateStats();
+        });
+
+        // ==================== NAVIGATION ====================
+        function showSection(sectionId) {
+            if (sectionId === 'admin' && !isAdmin) {
+                showToast('Akses Ditolak', 'Silakan login sebagai admin terlebih dahulu', 'error');
+                toggleLoginModal();
+                return;
+            }
+
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('animate-fade-in');
+            }
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if(item.dataset.section === sectionId) {
+                    item.classList.add('active');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== NEWS FUNCTIONS ====================
+        function renderNews() {
+            const featured = store.news.find(n => n.featured);
+            const regular = store.news.filter(n => !n.featured);
+            
+            // Featured News
+            const featuredHTML = featured ? `
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover border border-gray-200 cursor-pointer" onclick="openNewsDetail(${featured.id})">
+                    <div class="relative h-64 md:h-96 bg-gradient-to-br from-jkt-red to-pink-600 flex items-center justify-center">
+                        <div class="absolute inset-0 opacity-20 pattern-grid"></div>
+                        <div class="text-center text-white z-10 p-8 max-w-3xl">
+                            <span class="bg-white text-jkt-red px-4 py-1 rounded-full text-sm font-bold mb-4 inline-block shadow-lg">FEATURED</span>
+                            <h2 class="text-3xl md:text-5xl font-bold mb-4 leading-tight">${featured.title}</h2>
+                            <p class="text-lg opacity-90 mb-6">${featured.excerpt}</p>
+                            <button class="bg-white text-jkt-red px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition transform hover:scale-105 shadow-lg">
+                                Baca Selengkapnya <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            ` : '';
+            
+            document.getElementById('featuredNews').innerHTML = featuredHTML;
+            
+            // Regular News
+            const newsHTML = regular.map(news => `
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border border-gray-100 cursor-pointer" onclick="openNewsDetail(${news.id})">
+                    <div class="h-48 bg-gradient-to-br ${getGradient(news.image)} flex items-center justify-center relative overflow-hidden">
+                        <i class="fas ${getIcon(news.category)} text-6xl text-white opacity-30"></i>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-white bg-opacity-90 text-jkt-red px-3 py-1 rounded-full text-xs font-bold">${news.category}</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2 line-clamp-2 hover:text-jkt-red transition">${news.title}</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">${news.excerpt}</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <span class="text-xs text-gray-500"><i class="far fa-clock mr-1"></i>${formatDate(news.date)}</span>
+                            <span class="text-jkt-red font-semibold text-sm">Baca <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            
+            document.getElementById('newsGrid').innerHTML = newsHTML;
+        }
+
+        function openNewsDetail(id) {
+            const news = store.news.find(n => n.id === id);
+            if (!news) return;
+
+            currentNewsId = id;
+            
+            // Hide news list, show detail
+            document.getElementById('news').classList.add('hidden');
+            document.getElementById('newsDetail').classList.remove('hidden');
+            
+            // Populate content
+            document.getElementById('newsDetailCategory').textContent = news.category;
+            document.getElementById('newsDetailTitle').textContent = news.title;
+            document.getElementById('newsDetailDate').textContent = formatDate(news.date);
+            document.getElementById('newsDetailContent').innerHTML = news.content || news.excerpt;
+            
+            // Set link
+            const linkElement = document.getElementById('newsDetailLink');
+            linkElement.href = news.link || 'https://jkt48.com';
+            linkElement.innerHTML = `Buka jkt48.com <i class="fas fa-external-link-alt ml-2"></i>`;
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToNews() {
+            document.getElementById('newsDetail').classList.add('hidden');
+            document.getElementById('news').classList.remove('hidden');
+            currentNewsId = null;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function shareNews(platform) {
+            const news = store.news.find(n => n.id === currentNewsId);
+            if (!news) return;
+            
+            const text = `Baca berita: ${news.title}`;
+            const url = news.link || window.location.href;
+            
+            let shareUrl = '';
+            switch(platform) {
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+                    break;
+                case 'facebook':
+                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+                    break;
+                case 'whatsapp':
+                    shareUrl = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`;
+                    break;
+            }
+            
+            if (shareUrl) window.open(shareUrl, '_blank');
+        }
+
+        // ==================== REPLAY FUNCTIONS ====================
+        function renderReplay() {
+            // Theater Replays
+            const theaterHTML = store.replays.filter(r => r.type === 'theater').map(replay => `
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover group cursor-pointer" onclick="openReplayModal(${replay.id})">
+                    <div class="relative h-48 bg-gray-900 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                            <i class="fas fa-theater-masks text-6xl text-gray-700 opacity-50"></i>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 group-hover:bg-opacity-20 transition">
+                            <div class="w-16 h-16 bg-jkt-red rounded-full flex items-center justify-center group-hover:scale-110 transition shadow-lg">
+                                <i class="fas fa-play text-white text-2xl ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-2 right-2 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs font-mono">${replay.duration}</div>
+                        <div class="absolute top-2 left-2 bg-jkt-red text-white px-2 py-1 rounded text-xs font-bold">FULL SHOW</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-800 mb-1 line-clamp-1">${replay.title}</h3>
+                        <p class="text-sm text-gray-600 mb-3">${replay.team} • ${formatDate(replay.date)}</p>
+                        <div class="flex justify-between items-center pt-3 border-t border-gray-100">
+                            <span class="text-xs text-gray-500"><i class="fas fa-eye mr-1"></i>${formatNumber(replay.views)} views</span>
+                            <span class="text-jkt-red text-xs font-semibold">Tonton <i class="fas fa-play ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('replay-theater').innerHTML = theaterHTML;
+
+            // Live Member Replays
+            const liveHTML = store.replays.filter(r => r.type === 'live').map(replay => `
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openReplayModal(${replay.id})">
+                    <div class="relative h-48 bg-gray-800">
+                        ${replay.isLive ? '<div class="absolute top-2 left-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-bold live-indicator z-10"><i class="fas fa-circle text-[8px] mr-1"></i>LIVE</div>' : '<div class="absolute top-2 left-2 bg-gray-600 text-white px-2 py-1 rounded text-xs z-10">RECORDED</div>'}
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-20 h-20 bg-gradient-to-br from-jkt-red to-pink-500 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                                ${replay.member.charAt(0)}
+                            </div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-3">
+                            <p class="text-white text-xs"><i class="fas fa-clock mr-1"></i>${replay.duration}</p>
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="font-bold text-gray-800 text-sm mb-1">${replay.member}</h3>
+                        <p class="text-xs text-gray-500 mb-2">${replay.isLive ? 'Sedang live' : formatDate(replay.date)}</p>
+                        <button class="w-full ${replay.isLive ? 'btn-primary' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'} py-2 rounded-lg font-semibold text-xs transition">
+                            ${replay.isLive ? 'Tonton Live' : 'Tonton Replay'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('replay-live').innerHTML = liveHTML;
+        }
+
+        function openReplayModal(id) {
+            const replay = store.replays.find(r => r.id === id);
+            if (!replay) return;
+
+            currentReplayId = id;
+            
+            const modal = document.getElementById('replayModal');
+            const content = document.getElementById('replayModalContent');
+            
+            // Populate data
+            document.getElementById('replayModalTitle').textContent = replay.title;
+            document.getElementById('replayModalShow').textContent = replay.title;
+            document.getElementById('replayModalInfo').innerHTML = `
+                ${replay.type === 'theater' ? replay.team : replay.member} • 
+                ${formatDate(replay.date)} • 
+                <i class="fas fa-eye mr-1"></i>${formatNumber(replay.views)} views
+            `;
+            
+            // Set external link
+            const linkElement = document.getElementById('replayExternalLink');
+            linkElement.href = replay.link || 'https://jkt48.com';
+            
+            // Set link display
+            document.getElementById('replayLinkDisplay').value = replay.link || 'https://jkt48.com/theater/replay/...';
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeReplayModal() {
+            const modal = document.getElementById('replayModal');
+            const content = document.getElementById('replayModalContent');
+            
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                currentReplayId = null;
+            }, 300);
+        }
+
+        function copyReplayLink() {
+            const input = document.getElementById('replayLinkDisplay');
+            input.select();
+            document.execCommand('copy');
+            showToast('Tersalin!', 'Link replay telah disalin ke clipboard');
+        }
+
+        // ==================== OTHER RENDER FUNCTIONS ====================
+        function renderSchedule(filter = 'all') {
+            let schedules = store.schedules;
+            if (filter === 'upcoming') {
+                schedules = schedules.filter(s => s.status === 'upcoming');
+            } else if (filter === 'live') {
+                schedules = schedules.filter(s => s.live);
+            }
+
+            const colors = {
+                'Team J': 'border-jkt-red bg-jkt-red',
+                'Team KIII': 'border-blue-500 bg-blue-500',
+                'Team T': 'border-purple-500 bg-purple-500'
+            };
+
+            const html = schedules.map(schedule => `
+                <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 ${colors[schedule.team] ? colors[schedule.team].split(' ')[0] : 'border-gray-400'} card-hover">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="${colors[schedule.team] || 'bg-gray-400'} text-white rounded-xl p-3 text-center min-w-[80px] shadow-md">
+                                <div class="text-2xl font-bold">${new Date(schedule.date).getDate()}</div>
+                                <div class="text-xs uppercase">${new Date(schedule.date).toLocaleString('id', {month: 'short'})}</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h3 class="text-xl font-bold text-gray-800">${schedule.show}</h3>
+                                    ${schedule.live ? '<span class="bg-red-100 text-jkt-red px-2 py-0.5 rounded text-xs font-bold live-indicator"><i class="fas fa-circle text-[8px] mr-1"></i>LIVE</span>' : ''}
+                                </div>
+                                <p class="text-gray-600 text-sm"><i class="far fa-clock mr-2 text-gray-400"></i>${schedule.time} WIB</p>
+                                <p class="text-gray-600 text-sm"><i class="fas fa-map-marker-alt mr-2 text-gray-400"></i>JKT48 Theater, fX Sudirman</p>
+                                <div class="mt-2 flex flex-wrap gap-2">
+                                    <span class="${schedule.team === 'Team J' ? 'bg-red-100 text-jkt-red' : schedule.team === 'Team KIII' ? 'bg-blue-100 text-blue-600' : 'bg-purple-100 text-purple-600'} px-3 py-1 rounded-full text-xs font-semibold">${schedule.team}</span>
+                                    <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs font-semibold">${schedule.type}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="${schedule.live ? 'btn-primary animate-pulse' : 'bg-jkt-red hover:bg-jkt-dark-red'} text-white px-6 py-2 rounded-full font-semibold transition shadow-md whitespace-nowrap">
+                            ${schedule.live ? '<i class="fas fa-play mr-2"></i>Tonton Live' : '<i class="fas fa-ticket-alt mr-2"></i>Beli Tiket'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('scheduleList').innerHTML = html || '<div class="text-center py-12 text-gray-500">Tidak ada jadwal</div>';
+        }
+
+        function renderMembers(filter = 'all') {
+            const colors = {
+                'team-j': 'bg-jkt-red',
+                'team-kiii': 'bg-blue-500',
+                'team-t': 'bg-purple-500',
+                'trainee': 'bg-gray-500'
+            };
+
+            const teamLabels = {
+                'team-j': 'Team J',
+                'team-kiii': 'Team KIII',
+                'team-t': 'Team T',
+                'trainee': 'Trainee'
+            };
+
+            let members = store.members;
+            if (filter !== 'all') {
+                members = members.filter(m => m.team === filter);
+            }
+
+            const html = members.map(member => `
+                <div class="member-card ${member.team} bg-white rounded-xl shadow-lg overflow-hidden card-hover group" data-team="${member.team}">
+                    <div class="relative h-48 bg-gradient-to-b from-gray-100 to-gray-200 flex items-center justify-center">
+                        <div class="w-24 h-24 ${colors[member.team]} rounded-full flex items-center justify-center text-white text-3xl font-bold shadow-lg group-hover:scale-110 transition">
+                            ${member.name.charAt(0)}
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-3">
+                            <span class="${colors[member.team]} text-white text-xs px-2 py-1 rounded font-semibold">${teamLabels[member.team]}</span>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-gray-800 text-lg">${member.name}</h3>
+                        <p class="text-xs text-gray-500 mb-1">${member.fullname}</p>
+                        <p class="text-xs text-jkt-red font-semibold mb-3">Gen ${member.gen}</p>
+                        <div class="flex justify-center space-x-2">
+                            <button onclick="showToast('Ditambahkan ke Favorit', '${member.name} ditambahkan ke daftar favorit')" class="text-jkt-red hover:bg-red-50 p-2 rounded-full transition w-10 h-10 flex items-center justify-center border border-red-100">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button onclick="showMemberDetail(${member.id})" class="text-blue-500 hover:bg-blue-50 p-2 rounded-full transition w-10 h-10 flex items-center justify-center border border-blue-100">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('membersGrid').innerHTML = html || '<div class="col-span-full text-center py-12 text-gray-500">Tidak ada member</div>';
+        }
+
+        function renderNotifications() {
+            const unread = store.notifications.filter(n => !n.read).length;
+            const badge = document.getElementById('notifBadge');
+            badge.textContent = unread;
+            badge.style.display = unread > 0 ? 'flex' : 'none';
+
+            const icons = {
+                event: 'calendar',
+                replay: 'video',
+                birthday: 'birthday-cake'
+            };
+
+            const colors = {
+                event: 'bg-jkt-red',
+                replay: 'bg-blue-500',
+                birthday: 'bg-purple-500'
+            };
+
+            const html = store.notifications.map(notif => `
+                <div class="flex items-start space-x-3 p-4 ${notif.read ? 'bg-white' : 'bg-red-50'} border-b border-gray-100 cursor-pointer hover:bg-gray-50 transition" onclick="readNotification(${notif.id})">
+                    <div class="${colors[notif.type]} text-white rounded-full p-2 w-10 h-10 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-${icons[notif.type]} text-sm"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-gray-800">${notif.title}</p>
+                        <p class="text-xs text-gray-600 mt-0.5">${notif.message}</p>
+                        <p class="text-xs ${notif.read ? 'text-gray-400' : 'text-jkt-red'} mt-1 font-medium">${notif.time}</p>
+                    </div>
+                    ${!notif.read ? '<div class="w-2 h-2 bg-jkt-red rounded-full mt-2"></div>' : ''}
+                </div>
+            `).join('');
+            
+            document.getElementById('notificationList').innerHTML = html;
+        }
+
+        // ==================== ADMIN RENDER ====================
+        function renderAdminTables() {
+            // News Table
+            document.getElementById('adminNewsTable').innerHTML = store.news.map(news => `
+                <tr class="table-row transition">
+                    <td class="px-6 py-4">
+                        <div class="font-semibold text-gray-800">${news.title}</div>
+                        <div class="text-xs text-gray-500 truncate max-w-xs">${news.excerpt}</div>
+                    </td>
+                    <td class="px-6 py-4"><span class="bg-red-100 text-jkt-red px-2 py-1 rounded text-xs font-semibold">${news.category}</span></td>
+                    <td class="px-6 py-4">
+                        <a href="${news.link || '#'}" target="_blank" class="text-blue-500 hover:underline text-xs truncate max-w-[150px] inline-block">
+                            ${news.link || 'https://jkt48.com/...'}
+                        </a>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-600">${formatDate(news.date)}</td>
+                    <td class="px-6 py-4">
+                        <button onclick="editItem('news', ${news.id})" class="text-blue-500 hover:text-blue-700 mr-3"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteItem('news', ${news.id})" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Schedule Table
+            document.getElementById('adminScheduleTable').innerHTML = store.schedules.map(schedule => `
+                <tr class="table-row transition">
+                    <td class="px-6 py-4 font-semibold text-gray-800">${schedule.show}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">${formatDate(schedule.date)} ${schedule.time}</td>
+                    <td class="px-6 py-4"><span class="px-2 py-1 rounded text-xs font-semibold ${schedule.team === 'Team J' ? 'bg-red-100 text-jkt-red' : schedule.team === 'Team KIII' ? 'bg-blue-100 text-blue-600' : 'bg-purple-100 text-purple-600'}">${schedule.team}</span></td>
+                    <td class="px-6 py-4"><span class="bg-${schedule.status === 'live' ? 'red' : 'green'}-100 text-${schedule.status === 'live' ? 'red' : 'green'}-600 px-2 py-1 rounded text-xs font-semibold uppercase">${schedule.status}</span></td>
+                    <td class="px-6 py-4">
+                        <button onclick="editItem('schedule', ${schedule.id})" class="text-blue-500 hover:text-blue-700 mr-3"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteItem('schedule', ${schedule.id})" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Members Table
+            document.getElementById('adminMembersTable').innerHTML = store.members.map(member => `
+                <tr class="table-row transition">
+                    <td class="px-6 py-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-jkt-red text-white flex items-center justify-center font-bold text-sm">${member.name.charAt(0)}</div>
+                            <div>
+                                <div class="font-semibold text-gray-800">${member.name}</div>
+                                <div class="text-xs text-gray-500">${member.fullname}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4"><span class="px-2 py-1 rounded text-xs font-semibold ${member.team === 'team-j' ? 'bg-red-100 text-jkt-red' : member.team === 'team-kiii' ? 'bg-blue-100 text-blue-600' : member.team === 'team-t' ? 'bg-purple-100 text-purple-600' : 'bg-gray-100 text-gray-600'}">${member.team.replace('team-', 'Team ').replace('kiii', 'KIII')}</span></td>
+                    <td class="px-6 py-4 text-sm text-gray-600">Gen ${member.gen}</td>
+                    <td class="px-6 py-4"><span class="bg-green-100 text-green-600 px-2 py-1 rounded text-xs font-semibold capitalize">${member.status}</span></td>
+                    <td class="px-6 py-4">
+                        <button onclick="editItem('member', ${member.id})" class="text-blue-500 hover:text-blue-700 mr-3"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteItem('member', ${member.id})" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Replay Table
+            document.getElementById('adminReplayTable').innerHTML = store.replays.map(replay => `
+                <tr class="table-row transition">
+                    <td class="px-6 py-4 font-semibold text-gray-800">${replay.title}</td>
+                    <td class="px-6 py-4"><span class="bg-${replay.type === 'theater' ? 'purple' : 'blue'}-100 text-${replay.type === 'theater' ? 'purple' : 'blue'}-600 px-2 py-1 rounded text-xs font-semibold capitalize">${replay.type}</span></td>
+                    <td class="px-6 py-4">
+                        <a href="${replay.link || '#'}" target="_blank" class="text-blue-500 hover:underline text-xs truncate max-w-[150px] inline-block">
+                            ${replay.link || 'https://jkt48.com/...'}
+                        </a>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-600">${formatNumber(replay.views)}</td>
+                    <td class="px-6 py-4">
+                        <button onclick="editItem('replay', ${replay.id})" class="text-blue-500 hover:text-blue-700 mr-3"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteItem('replay', ${replay.id})" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('statNews').textContent = store.news.length;
+            document.getElementById('statSchedule').textContent = store.schedules.filter(s => s.status === 'upcoming').length;
+            document.getElementById('statMembers').textContent = store.members.length;
+            document.getElementById('statReplay').textContent = store.replays.length;
+        }
+
+        // ==================== INTERACTIONS ====================
+        let notificationOpen = false;
+        function toggleNotifications() {
+            const panel = document.getElementById('notificationPanel');
+            notificationOpen = !notificationOpen;
+            panel.style.transform = notificationOpen ? 'translateX(0)' : 'translateX(120%)';
+        }
+
+        function readNotification(id) {
+            const notif = store.notifications.find(n => n.id === id);
+            if (notif) {
+                notif.read = true;
+                renderNotifications();
+            }
+        }
+
+        function markAllRead() {
+            store.notifications.forEach(n => n.read = true);
+            renderNotifications();
+            showToast('Berhasil', 'Semua notifikasi ditandai telah dibaca');
+        }
+
+        function filterSchedule(type) {
+            document.querySelectorAll('.schedule-filter').forEach(btn => {
+                if(btn.dataset.filter === type) {
+                    btn.classList.add('bg-jkt-red', 'text-white');
+                    btn.classList.remove('text-gray-600', 'hover:bg-gray-100');
+                } else {
+                    btn.classList.remove('bg-jkt-red', 'text-white');
+                    btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+                }
+            });
+            renderSchedule(type);
+        }
+
+        function switchReplayTab(tab) {
+            document.getElementById('replay-theater').classList.toggle('hidden', tab !== 'theater');
+            document.getElementById('replay-live').classList.toggle('hidden', tab !== 'live');
+            
+            const theaterBtn = document.getElementById('tab-theater');
+            const liveBtn = document.getElementById('tab-live');
+            
+            if (tab === 'theater') {
+                theaterBtn.className = 'px-6 py-2 rounded-lg font-semibold transition bg-jkt-red text-white shadow-md';
+                liveBtn.className = 'px-6 py-2 rounded-lg font-semibold transition text-gray-600 hover:bg-gray-100';
+            } else {
+                theaterBtn.className = 'px-6 py-2 rounded-lg font-semibold transition text-gray-600 hover:bg-gray-100';
+                liveBtn.className = 'px-6 py-2 rounded-lg font-semibold transition bg-jkt-red text-white shadow-md';
+            }
+        }
+
+        function filterMembers(team) {
+            document.querySelectorAll('.member-filter').forEach(btn => {
+                if(btn.dataset.filter === team) {
+                    btn.classList.add('bg-jkt-red', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-white', 'text-gray-700', 'border-gray-300');
+                } else {
+                    btn.classList.remove('bg-jkt-red', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-white', 'text-gray-700', 'border-gray-300');
+                }
+            });
+            renderMembers(team);
+        }
+
+        // ==================== LOGIN SYSTEM ====================
+        let loginType = 'user';
+
+        function toggleLoginModal() {
+            const modal = document.getElementById('loginModal');
+            const content = document.getElementById('loginModalContent');
+            
+            if(modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                content.classList.remove('scale-100', 'opacity-100');
+                content.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function switchLoginType(type) {
+            loginType = type;
+            document.getElementById('loginTypeUser').className = type === 'user' ? 'flex-1 py-2 rounded-lg font-semibold text-sm transition bg-white text-jkt-red shadow-sm' : 'flex-1 py-2 rounded-lg font-semibold text-sm transition text-gray-600 hover:text-gray-800';
+            document.getElementById('loginTypeAdmin').className = type === 'admin' ? 'flex-1 py-2 rounded-lg font-semibold text-sm transition bg-white text-jkt-red shadow-sm' : 'flex-1 py-2 rounded-lg font-semibold text-sm transition text-gray-600 hover:text-gray-800';
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('loginPassword');
+            const icon = document.getElementById('eyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function fillLogin(user, pass) {
+            document.getElementById('loginUsername').value = user;
+            document.getElementById('loginPassword').value = pass;
+            if (user === 'admin') switchLoginType('admin');
+            else switchLoginType('user');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (loginType === 'admin' && username === 'admin' && password === 'admin123') {
+                currentUser = { username: 'admin', role: 'admin' };
+                isAdmin = true;
+                loginSuccess();
+            } else if (loginType === 'user' && username === 'user' && password === 'user123') {
+                currentUser = { username: 'user', role: 'user' };
+                isAdmin = false;
+                loginSuccess();
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Login Gagal',
+                    text: 'Username atau password salah!',
+                    confirmButtonColor: '#E60012'
+                });
+            }
+        }
+
+        function loginSuccess() {
+            toggleLoginModal();
+            document.getElementById('loginBtn').classList.add('hidden');
+            document.getElementById('userMenu').classList.remove('hidden');
+            document.getElementById('userMenu').classList.add('flex');
+            
+            showToast('Login Berhasil!', `Selamat datang, ${currentUser.username}`);
+            
+            if (isAdmin) {
+                setTimeout(() => {
+                    showSection('admin');
+                    renderAdminTables();
+                }, 500);
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            isAdmin = false;
+            document.getElementById('loginBtn').classList.remove('hidden');
+            document.getElementById('userMenu').classList.add('hidden');
+            document.getElementById('userMenu').classList.remove('flex');
+            
+            // Close any open detail views
+            if (!document.getElementById('newsDetail').classList.contains('hidden')) {
+                backToNews();
+            }
+            closeReplayModal();
+            
+            showSection('news');
+            showToast('Logout Berhasil', 'Sampai jumpa lagi!');
+        }
+
+        // ==================== ADMIN FUNCTIONS ====================
+        function showAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.add('hidden'));
+            document.getElementById('admin-' + tab).classList.remove('hidden');
+            
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+                if(item.dataset.tab === tab) item.classList.add('active');
+            });
+
+            if (tab !== 'dashboard') renderAdminTables();
+        }
+
+        function openAddModal(type) {
+            currentEditType = type;
+            currentEditId = null;
+            
+            const modal = document.getElementById('addModal');
+            const content = document.getElementById('addModalContent');
+            const title = document.getElementById('addModalTitle');
+            const body = document.getElementById('addModalBody');
+            
+            const titles = {
+                news: 'Tambah Berita Baru',
+                schedule: 'Tambah Jadwal Show',
+                member: 'Tambah Member Baru',
+                replay: 'Upload Replay Baru'
+            };
+            
+            title.textContent = titles[type];
+            body.innerHTML = generateForm(type);
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function generateForm(type, data = null) {
+            const forms = {
+                news: `
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Judul Berita</label>
+                            <input type="text" id="formTitle" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="Masukkan judul berita" value="${data?.title || ''}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Kategori</label>
+                            <select id="formCategory" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+                                <option value="Event" ${data?.category === 'Event' ? 'selected' : ''}>Event</option>
+                                <option value="Tiket" ${data?.category === 'Tiket' ? 'selected' : ''}>Tiket</option>
+                                <option value="Single" ${data?.category === 'Single' ? 'selected' : ''}>Single</option>
+                                <option value="Lainnya" ${data?.category === 'Lainnya' ? 'selected' : ''}>Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Link jkt48.com</label>
+                            <input type="url" id="formLink" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="https://jkt48.com/news/..." value="${data?.link || ''}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Isi Berita (Ringkasan)</label>
+                            <textarea id="formExcerpt" rows="3" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="Masukkan ringkasan berita">${data?.excerpt || ''}</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Konten Lengkap</label>
+                            <textarea id="formContent" rows="5" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="Masukkan konten lengkap berita (HTML diperbolehkan)">${data?.content || ''}</textarea>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <input type="checkbox" id="formFeatured" class="rounded text-jkt-red focus:ring-jkt-red" ${data?.featured ? 'checked' : ''}>
+                            <label class="text-sm text-gray-700">Jadikan Featured News</label>
+                        </div>
+                    </div>
+                `,
+                schedule: `
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Show</label>
+                            <input type="text" id="formShow" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="Contoh: Pajama Drive" value="${data?.show || ''}">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Tanggal</label>
+                                <input type="date" id="formDate" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" value="${data?.date || ''}">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Waktu</label>
+                                <input type="time" id="formTime" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" value="${data?.time || ''}">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Team</label>
+                                <select id="formTeam" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+                                    <option value="Team J" ${data?.team === 'Team J' ? 'selected' : ''}>Team J</option>
+                                    <option value="Team KIII" ${data?.team === 'Team KIII' ? 'selected' : ''}>Team KIII</option>
+                                    <option value="Team T" ${data?.team === 'Team T' ? 'selected' : ''}>Team T</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Tipe</label>
+                                <select id="formType" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+                                    <option value="Regular Show" ${data?.type === 'Regular Show' ? 'selected' : ''}>Regular Show</option>
+                                    <option value="Matinee" ${data?.type === 'Matinee' ? 'selected' : ''}>Matinee</option>
+                                    <option value="Live Streaming" ${data?.type === 'Live Streaming' ? 'selected' : ''}>Live Streaming</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                member: `
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Panggung</label>
+                                <input type="text" id="formName" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="Contoh: Zee" value="${data?.name || ''}">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+                                <input type="text" id="formFullname" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="Contoh: Azizi Asadel" value="${data?.fullname || ''}">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Team</label>
+                                <select id="formMemberTeam" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+                                    <option value="team-j" ${data?.team === 'team-j' ? 'selected' : ''}>Team J</option>
+                                    <option value="team-kiii" ${data?.team === 'team-kiii' ? 'selected' : ''}>Team KIII</option>
+                                    <option value="team-t" ${data?.team === 'team-t' ? 'selected' : ''}>Team T</option>
+                                    <option value="trainee" ${data?.team === 'trainee' ? 'selected' : ''}>Trainee</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Generasi</label>
+                                <input type="number" id="formGen" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="Contoh: 8" value="${data?.gen || ''}">
+                            </div>
+                        </div>
+                    </div>
+                `,
+                replay: `
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Judul Replay</label>
+                            <input type="text" id="formReplayTitle" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="Contoh: Pajama Drive - 15 Feb 2025" value="${data?.title || ''}">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Tipe</label>
+                                <select id="formReplayType" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none">
+                                    <option value="theater" ${data?.type === 'theater' ? 'selected' : ''}>Theater Show</option>
+                                    <option value="live" ${data?.type === 'live' ? 'selected' : ''}>Live Member</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Tanggal</label>
+                                <input type="date" id="formReplayDate" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" value="${data?.date || ''}">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Link Replay</label>
+                            <input type="url" id="formReplayLink" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="https://jkt48.com/theater/replay/..." value="${data?.link || ''}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Durasi</label>
+                            <input type="text" id="formDuration" class="form-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="Contoh: 2:15:30" value="${data?.duration || ''}">
+                        </div>
+                    </div>
+                `
+            };
+            return forms[type];
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('addModal');
+            const content = document.getElementById('addModalContent');
+            
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function saveData() {
+            const type = currentEditType;
+            let newItem = {};
+            
+            if (type === 'news') {
+                newItem = {
+                    id: currentEditId || Date.now(),
+                    title: document.getElementById('formTitle').value,
+                    category: document.getElementById('formCategory').value,
+                    link: document.getElementById('formLink').value,
+                    excerpt: document.getElementById('formExcerpt').value,
+                    content: document.getElementById('formContent').value,
+                    date: new Date().toISOString().split('T')[0],
+                    image: 'gradient',
+                    featured: document.getElementById('formFeatured').checked,
+                    status: 'published'
+                };
+            } else if (type === 'schedule') {
+                newItem = {
+                    id: currentEditId || Date.now(),
+                    show: document.getElementById('formShow').value,
+                    date: document.getElementById('formDate').value,
+                    time: document.getElementById('formTime').value,
+                    team: document.getElementById('formTeam').value,
+                    type: document.getElementById('formType').value,
+                    status: 'upcoming',
+                    live: false
+                };
+            } else if (type === 'member') {
+                newItem = {
+                    id: currentEditId || Date.now(),
+                    name: document.getElementById('formName').value,
+                    fullname: document.getElementById('formFullname').value,
+                    team: document.getElementById('formMemberTeam').value,
+                    gen: document.getElementById('formGen').value,
+                    status: 'active'
+                };
+            } else if (type === 'replay') {
+                newItem = {
+                    id: currentEditId || Date.now(),
+                    title: document.getElementById('formReplayTitle').value,
+                    type: document.getElementById('formReplayType').value,
+                    date: document.getElementById('formReplayDate').value,
+                    link: document.getElementById('formReplayLink').value,
+                    duration: document.getElementById('formDuration').value,
+                    views: 0,
+                    isLive: false
+                };
+            }
+
+            if (currentEditId) {
+                const index = store[type + 's'].findIndex(item => item.id === currentEditId);
+                if (index !== -1) {
+                    store[type + 's'][index] = { ...store[type + 's'][index], ...newItem };
+                }
+                showToast('Berhasil!', 'Data berhasil diupdate');
+            } else {
+                store[type + 's'].push(newItem);
+                showToast('Berhasil!', 'Data baru berhasil ditambahkan');
+            }
+
+            closeAddModal();
+            renderAdminTables();
+            updateStats();
+            
+            // Refresh public views
+            if (type === 'news') renderNews();
+            if (type === 'schedule') renderSchedule();
+            if (type === 'member') renderMembers();
+            if (type === 'replay') renderReplay();
+        }
+
+        function editItem(type, id) {
+            const item = store[type + 's'].find(i => i.id === id);
+            if (!item) return;
+
+            currentEditType = type;
+            currentEditId = id;
+
+            const modal = document.getElementById('addModal');
+            const content = document.getElementById('addModalContent');
+            const title = document.getElementById('addModalTitle');
+            const body = document.getElementById('addModalBody');
+
+            const titles = {
+                news: 'Edit Berita',
+                schedule: 'Edit Jadwal',
+                member: 'Edit Member',
+                replay: 'Edit Replay'
+            };
+
+            title.textContent = titles[type];
+            body.innerHTML = generateForm(type, item);
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function deleteItem(type, id) {
+            Swal.fire({
+                title: 'Hapus Data?',
+                text: "Data yang dihapus tidak dapat dikembalikan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#E60012',
+                cancelButtonColor: '#6B7280',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    store[type + 's'] = store[type + 's'].filter(item => item.id !== id);
+                    renderAdminTables();
+                    updateStats();
+                    showToast('Terhapus!', 'Data berhasil dihapus');
+                    
+                    if (type === 'news') renderNews();
+                    if (type === 'schedule') renderSchedule();
+                    if (type === 'member') renderMembers();
+                    if (type === 'replay') renderReplay();
+                }
+            });
+        }
+
+        // ==================== UTILITIES ====================
+        function showToast(title, message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+            
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                toastIcon.className = 'bg-red-500 text-white rounded-full p-2 w-10 h-10 flex items-center justify-center flex-shrink-0';
+                toastIcon.innerHTML = '<i class="fas fa-exclamation"></i>';
+                toast.classList.replace('border-jkt-red', 'border-red-500');
+            } else {
+                toastIcon.className = 'bg-jkt-red text-white rounded-full p-2 w-10 h-10 flex items-center justify-center flex-shrink-0';
+                toastIcon.innerHTML = '<i class="fas fa-check"></i>';
+                toast.classList.replace('border-red-500', 'border-jkt-red');
+            }
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                hideToast();
+            }, 3000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('translate-y-20', 'opacity-0');
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num;
+        }
+
+        function getGradient(type) {
+            const gradients = {
+                gradient: 'from-jkt-red to-pink-600',
+                pink: 'from-pink-400 to-red-500',
+                purple: 'from-purple-400 to-pink-500',
+                red: 'from-red-400 to-orange-500'
+            };
+            return gradients[type] || gradients.gradient;
+        }
+
+        function getIcon(category) {
+            const icons = {
+                Event: 'fa-calendar-star',
+                Tiket: 'fa-ticket-alt',
+                Single: 'fa-music',
+                Lainnya: 'fa-newspaper'
+            };
+            return icons[category] || 'fa-newspaper';
+        }
+
+        function showMemberDetail(id) {
+            const member = store.members.find(m => m.id === id);
+            if (member) {
+                Swal.fire({
+                    title: member.name,
+                    html: `
+                        <div class="text-left">
+                            <p><strong>Nama Lengkap:</strong> ${member.fullname}</p>
+                            <p><strong>Team:</strong> ${member.team.replace('team-', 'Team ').replace('kiii', 'KIII')}</p>
+                            <p><strong>Generasi:</strong> ${member.gen}</p>
+                            <p><strong>Status:</strong> ${member.status}</p>
+                        </div>
+                    `,
+                    confirmButtonColor: '#E60012'
+                });
+            }
+        }
+
+        function refreshNews() {
+            showToast('Refresh', 'Berita diperbarui');
+            renderNews();
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const addModal = document.getElementById('addModal');
+            const replayModal = document.getElementById('replayModal');
+            
+            if (event.target === loginModal) toggleLoginModal();
+            if (event.target === addModal) closeAddModal();
+            if (event.target === replayModal) closeReplayModal();
+        }
+    </script>
+</body>
+</html>
